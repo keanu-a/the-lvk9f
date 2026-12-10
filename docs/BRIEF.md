@@ -1,0 +1,74 @@
+# BRIEF.md — Las Vegas K-9 Foundation
+
+> What the site is and what it must do. How it looks lives in `docs/DESIGN.md`.
+> Rebuild of an existing Vite React SPA as a Next.js site. Real content only —
+> anything missing is tracked in `docs/CONTENT-TODO.md`.
+
+## The organization
+
+The Las Vegas K-9 Foundation is a 501(c)(3) nonprofit (founded 2024). It provides a
+venue, equipment and services where local canine clubs hold sporting events,
+exhibitions and educational activities: conformation, obedience, agility, rally,
+Meet the Breeds, Canine Good Citizen, Barn Hunt and more. Its goal is the
+**Las Vegas K-9 Educational and Events Center**, leased at first and owned later,
+funded by donations, venue and equipment rentals, event services and fundraising.
+
+## Goal of the site
+
+Turn dog lovers into **donors for the facility**, and help the local dog community
+find events. One job per page; Donate reachable in one tap from every page.
+
+- **Primary action:** Donate (one-time or monthly) toward the facility
+- **Secondary:** attend or compete in an event, volunteer, sponsor, club venue inquiry, newsletter
+
+## Audiences (design mobile-first for the first one)
+
+1. **First-time donor on a phone** — needs: what this is in one line, that it's legit (501(c)(3)), what the money builds, Donate above the fold
+2. **Dog owner / competitor** — needs: upcoming events with date, host club, place, sport, sign-up link
+3. **Local dog club** — needs: venue plans and timeline, a way to inquire about using it
+4. **Volunteer / sponsor** — needs: roles or sponsorship info and one short form
+5. **Foundation team** — needs: add and edit events without touching code
+
+## Pages
+
+| Route | Purpose | Sections |
+|---|---|---|
+| `/` | Full pitch on one scroll | Hero (one-line mission, one action photo, Donate + "See events"); facility goal + progress; 3 impact stats; next 3 upcoming events; featured dog/story; ways to help; footer |
+| `/about` | Trust | Mission; the problem (scarce venues for local clubs); the events center plan and objectives; team/board; partner clubs; where money goes |
+| `/events` | Find events | Filter: All / Foundation / Local; event cards sorted soonest first; past events hidden automatically (archive at `/events/past`) |
+| `/get-involved` | Help beyond money | Volunteer roles, sponsorship, club venue inquiry; one form with a "How do you want to help?" select |
+| `/donate` | Convert | Facility goal + progress; presets $10 / $25 / $50 / $100 / $250 / $500 + custom; one-time/monthly toggle; "what your gift does" lines; Stripe Checkout; tax-deductible note with EIN |
+| `/donate/thank-you` | Confirm | Thank-you message, share links, next upcoming event |
+| `/contact` | Reach them | Phone 702-608-7178, info@lasvegask9foundation.org, short form |
+
+Redirect old routes: `/about-us` → `/about`, `/become-a-supporter` → `/get-involved`.
+The old `/gallery` becomes captioned photos inside event recaps and About — redirect to `/events/past`.
+
+## Global elements
+
+- **Header:** SVG logo left; About, Events, Get involved, Contact; Donate button always visible (mobile too)
+- **Footer:** short mission line, 501(c)(3) + EIN, phone and email (with text labels, not icon-only), nav links, newsletter signup, social links, copyright
+
+## Content model
+
+- `content/events.json` — `{ id, title, hostClub, type: "foundation" | "local", sport, startDate, endDate, city, venue?, url, description? }`. Filter past events by `endDate` at build time.
+- `content/site.json` — mission line, stats, facility goal and amount raised, contact info, EIN
+- `content/pages/*.mdx` — long-form copy for About and Get involved
+- Images in `public/images/`, named `dog-<name>-<event>.jpg`, every one with alt text describing the action
+
+## Technical
+
+- Next.js App Router, TypeScript strict, Tailwind v4; statically generated pages
+- Stripe Checkout created in a server route (`app/api/checkout/route.ts`); secret key server-side only; test mode until launch
+- Forms via a server route that emails the foundation (provider TBD: Resend or Formspree)
+- Per-page `metadata` (title, description, OG image), `sitemap.ts`, `robots.ts`, Organization JSON-LD
+- Analytics: Vercel Analytics
+- Deployed on Vercel as a new project; old site stays live until cutover
+
+## Definition of done (per page)
+
+- Lighthouse mobile ≥ 95 in all four categories, LCP < 2.0 s, CLS < 0.1
+- Home page under 1 MB on first load
+- Zero axe violations; keyboard-only navigation works; one `h1`, no skipped heading levels
+- Looks right at 360, 768, 1280, 1440 px
+- No placeholder copy left except tracked `TODO(content):` markers
