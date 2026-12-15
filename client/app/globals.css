@@ -1,1 +1,158 @@
 @import "tailwindcss";
+
+/* Design tokens: source of truth is docs/DESIGN.md. Don't add values here
+   without updating that file. */
+@theme {
+  --color-ink: #1c2a44;
+  --color-brand: #2f5fc4;
+  --color-periwinkle: #6694f0;
+  --color-sky: #88d4f2;
+  --color-butter: #f2d18f;
+  --color-salmon: #f4b5a3;
+  --color-cream: #fbf7ef;
+  --color-white: #ffffff;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+
+  --radius-card: 12px;
+
+  /* max-w-site: 1200px page container */
+  --container-site: 75rem;
+}
+
+/* Type scale (DESIGN.md › Typography). Each utility is mobile-first and
+   steps up to its desktop size at the lg breakpoint. */
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 2.5rem;
+  line-height: 1.05;
+  @variant lg {
+    font-size: 4.5rem;
+    line-height: 1;
+  }
+}
+
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 2.125rem;
+  line-height: 1.1;
+  @variant lg {
+    font-size: 3.5rem;
+    line-height: 1.05;
+  }
+}
+
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  @variant lg {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+}
+
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  @variant lg {
+    font-size: 1.5rem;
+  }
+}
+
+@utility text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  @variant lg {
+    font-size: 1.25rem;
+  }
+}
+
+@utility text-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  @variant lg {
+    font-size: 1.0625rem;
+  }
+}
+
+@utility text-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Hover/focus fade for every button and link. Includes `filter` (Donate's
+   hover darken) and `text-decoration-color` (underline fade-in), which
+   `transition-colors` alone misses. Disabled by the reduced-motion rule below. */
+@utility transition-fade {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, filter;
+  transition-duration: 250ms;
+  transition-timing-function: ease-out;
+}
+
+/* Show/hide motion (mobile menu panel, its links, the menu icon). Pair with
+   a duration-* utility. Includes `visibility` so a closing panel stays
+   visible until its fade-out ends; Tailwind's `transition` doesn't. */
+@utility transition-reveal {
+  transition-property: opacity, translate, scale, rotate, visibility;
+  transition-timing-function: ease-out;
+}
+
+/* Dark surface (footer): cream text, and a focus ring that keeps 3:1
+   against ink (brand on ink does not). */
+@utility surface-ink {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  --focus-ring: var(--color-periwinkle);
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-brand);
+  }
+
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply text-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

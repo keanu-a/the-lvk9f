@@ -19,7 +19,7 @@ Turn dog lovers into **donors for the facility**, and help the local dog communi
 find events. One job per page; Donate reachable in one tap from every page.
 
 - **Primary action:** Donate (one-time or monthly) toward the facility
-- **Secondary:** attend or compete in an event, volunteer, sponsor, club venue inquiry, newsletter
+- **Secondary:** attend or compete in an event, volunteer, sponsor, club venue inquiry
 
 ## Audiences (design mobile-first for the first one)
 
@@ -39,15 +39,15 @@ find events. One job per page; Donate reachable in one tap from every page.
 | `/get-involved` | Help beyond money | Volunteer roles, sponsorship, club venue inquiry; one form with a "How do you want to help?" select |
 | `/donate` | Convert | Facility goal + progress; presets $10 / $25 / $50 / $100 / $250 / $500 + custom; one-time/monthly toggle; "what your gift does" lines; Stripe Checkout; tax-deductible note with EIN |
 | `/donate/thank-you` | Confirm | Thank-you message, share links, next upcoming event |
-| `/contact` | Reach them | Phone 702-608-7178, info@lasvegask9foundation.org, short form |
 
 Redirect old routes: `/about-us` → `/about`, `/become-a-supporter` → `/get-involved`.
 The old `/gallery` becomes captioned photos inside event recaps and About — redirect to `/events/past`.
 
 ## Global elements
 
-- **Header:** SVG logo left; About, Events, Get involved, Contact; Donate button always visible (mobile too)
-- **Footer:** short mission line, 501(c)(3) + EIN, phone and email (with text labels, not icon-only), nav links, newsletter signup, social links, copyright
+- **Header:** SVG logo left; About, Events, Get involved; Donate button always visible (mobile too)
+- **Footer:** short mission line, 501(c)(3) + EIN, phone and email (with text labels, not icon-only), nav links, social links, copyright.
+  There is no Contact page: the footer is where people find contact details. No newsletter.
 
 ## Content model
 

@@ -1,0 +1,24 @@
+{
+  "name": "Las Vegas K-9 Foundation",
+  "missionLine": null,
+  "ein": null,
+  "contact": {
+    "phone": "702-608-7178",
+    "email": "info@lasvegask9foundation.org"
+  },
+  "nav": [
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Events",
+      "href": "/events"
+    },
+    {
+      "label": "Get involved",
+      "href": "/get-involved"
+    }
+  ],
+  "social": []
+}

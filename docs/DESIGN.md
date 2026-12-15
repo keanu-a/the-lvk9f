@@ -84,7 +84,7 @@ Line length: 60–75 characters for body copy (`max-w-prose`).
   - The photo may bleed off the section edge on desktop (right side), and sits full-width above the text on mobile.
   - Use it on the home hero, About intro and Donate header, plus at most one more per page. Other images are plain 12px-radius crops.
 - All images through `next/image` with explicit `sizes`; hero `priority`; AVIF/WebP.
-- Logo: SVG in header (max 56px tall) and footer. **Never ship the JPG logo.**
+- Logo: `public/lvk9f-logo.svg`, cropped to a circle (its white background shows as a white disc). 96px in both header and footer, at every width. **Never ship the JPG logo.** Header shows the badge only, no name text beside it.
 
 ## Components
 
@@ -97,12 +97,14 @@ Line length: 60–75 characters for body copy (`max-w-prose`).
 - **Goal CTA:** where the facility campaign is mentioned, the Donate button text names the goal ("Help build the events center"), not just "Donate". The nav button stays "Donate".
 - **Facility progress bar:** `cream` track, `butter` fill, amount raised and goal in tabular numbers above it.
 - **Nav:** logo left, links right, Donate button always visible (also on mobile, next to the menu button).
-- **Footer:** `ink` background, `cream` text. 3–4 short columns: mission line + 501(c)(3)/EIN; Explore (page links); Contact (phone and email with text labels); Newsletter signup. Donate button repeated. Small copyright row below.
+- **Footer:** `ink` background, `cream` text. 3 columns: mission line + 501(c)(3)/EIN; Explore (page links); Contact (phone and email with text labels). No newsletter. Donate button repeated. Small copyright row below.
 
 ## Motion
 
 - Fade + 12px rise on scroll-in for sections, 250ms ease-out, once.
-- Buttons: 150ms color transition. No parallax, no auto-rotating carousels.
+- Buttons and links: 250ms ease-out fade on hover (`transition-fade` utility: color, background, border, underline color, filter). Underlines fade in rather than appear.
+- Mobile menu (**the one exception to the 300ms limit**, approved 2026-12-14): panel fades in from the top (200ms); links fade in while rising 12px into place (300ms each, 75ms stagger, ≈525ms total); the menu icon's two bars cross into an X (250ms). Closing fades everything out together, with no stagger (`transition-reveal` utility). Don't extend this exception to other components.
+- No parallax, no auto-rotating carousels.
 - Everything off under `prefers-reduced-motion: reduce`.
 
 ## Don't
