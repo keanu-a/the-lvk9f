@@ -55,8 +55,7 @@ Details live in `docs/` — read those files when a task needs them, not all at 
    No hard-coded hex values or arbitrary `[13px]` values in components.
 5. **Reuse before creating.** Check `components/` before making a new component.
 6. **When done with a task:** run build + lint + typecheck, then summarize what changed
-   and anything I should check visually. If Playwright is available, screenshot the page
-   at 390px and 1440px and compare it against DESIGN.md before reporting.
+   and anything I should check visually.
 
 ## DESIGN RULES (anti-generic)
 
@@ -68,6 +67,7 @@ Details live in `docs/` — read those files when a task needs them, not all at 
 - Pastel colors are backgrounds only — never text, never white text on pastels
 - Donate is the only `butter` button on a page
 - Motion is subtle (≤ 300 ms) and respects `prefers-reduced-motion`
+  (one exception: the mobile nav menu, see DESIGN.md › Motion)
 
 ## QUALITY BAR (every page)
 

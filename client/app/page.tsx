@@ -1,7 +1,13 @@
+import { Container } from "@/components/Container";
+import { OrgName } from "@/components/OrgName";
+
+// TODO(content): home page sections (see docs/BRIEF.md › Pages).
 export default function Home() {
   return (
-    <main className="flex-1 space-y-8 space-x-0 p-8 md:space-y-0 md:space-x-8">
-      <h1>Las Vegas K-9 Foundation</h1>
-    </main>
+    <Container className="py-16 lg:py-24">
+      <h1 className="text-h1">
+        <OrgName />
+      </h1>
+    </Container>
   );
 }
