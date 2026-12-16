@@ -101,9 +101,14 @@ Line length: 60–75 characters for body copy (`max-w-prose`).
 
 ## Motion
 
-- Fade + 12px rise on scroll-in for sections, 250ms ease-out, once.
+- **One load moment per page, nothing on scroll** (changed 2026-12-15). On the home page,
+  the hero headline's `butter` highlight bar draws in left → right (250ms ease-out,
+  CSS only). Never animate the opacity or position of the hero photo or headline text
+  (it delays LCP). No scroll-triggered reveals: a fade-and-rise on every section reads
+  as templated and needs client JS.
 - Buttons and links: 250ms ease-out fade on hover (`transition-fade` utility: color, background, border, underline color, filter). Underlines fade in rather than appear.
-- Mobile menu (**the one exception to the 300ms limit**, approved 2026-12-14): panel fades in from the top (200ms); links fade in while rising 12px into place (300ms each, 75ms stagger, ≈525ms total); the menu icon's two bars cross into an X (250ms). Closing fades everything out together, with no stagger (`transition-reveal` utility). Don't extend this exception to other components.
+- Blue text links (`TextLink`) (added 2026-12-16): on hover and keyboard focus the underline sweeps: it closes to the right, then reopens from the left (`link-sweep`, **400ms** ease-in-out, once per hover; second approved exception to the 300ms limit, 2026-12-16). The underline is visible again while the pointer rests on the link.
+- Mobile menu (**exception to the 300ms limit**, approved 2026-12-14): panel fades in from the top (200ms); links fade in while rising 12px into place (300ms each, 75ms stagger, ≈525ms total); the menu icon's two bars cross into an X (250ms). Closing fades everything out together, with no stagger (`transition-reveal` utility). Don't extend these exceptions to other components.
 - No parallax, no auto-rotating carousels.
 - Everything off under `prefers-reduced-motion: reduce`.
 
@@ -130,6 +135,7 @@ Line length: 60–75 characters for body copy (`max-w-prose`).
   --font-sans: var(--font-public-sans), system-ui, sans-serif;
 
   --radius-card: 12px;
+  --radius-shape: 48px; /* signature photo's oversized corner: rounded-tl-shape */
 }
 ```
 
