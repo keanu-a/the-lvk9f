@@ -16,8 +16,7 @@ export function SiteFooter() {
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-6 lg:py-24">
         <div className="flex flex-col items-start gap-5 md:col-span-2 lg:col-span-5">
           <Logo placement="footer" />
-          {/* TODO(content): mission line → content/site.json "missionLine" */}
-          {site.missionLine && <p className="max-w-xs">{site.missionLine}</p>}
+          <p className="max-w-xs">{site.punchLine}</p>
           <p className="text-small">
             <OrgName /> is a 501(c)(3) nonprofit.
             {/* TODO(content): EIN → content/site.json "ein" */}
@@ -82,10 +81,23 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-t-2 border-cream/10">
-        <Container className="py-6">
+        <Container className="flex flex-col gap-2 py-6 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-small">
             © <CopyrightYear /> <OrgName />
           </p>
+          {/* TODO(content): the policy pages aren't written yet, so these links
+              404 until they are; see docs/CONTENT-TODO.md. */}
+          <nav aria-label="Policies">
+            <ul className="flex flex-wrap gap-x-5">
+              {site.legal.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={`${linkClass} text-small`}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Container>
       </div>
     </footer>

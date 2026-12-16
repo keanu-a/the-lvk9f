@@ -1,0 +1,57 @@
+[
+  {
+    "id": "placeholder-past",
+    "title": "Placeholder past event (should be hidden)",
+    "hostClub": "Host club TBD",
+    "type": "local",
+    "sport": "Obedience",
+    "startDate": "2026-12-05",
+    "endDate": "2026-12-06",
+    "city": "Las Vegas",
+    "url": "/events"
+  },
+  {
+    "id": "placeholder-agility",
+    "title": "Placeholder agility trial",
+    "hostClub": "Host club TBD",
+    "type": "local",
+    "sport": "Agility",
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-17",
+    "city": "Las Vegas",
+    "url": "/events"
+  },
+  {
+    "id": "placeholder-conformation",
+    "title": "Placeholder conformation show",
+    "hostClub": "Host club TBD",
+    "type": "local",
+    "sport": "Conformation",
+    "startDate": "2027-02-13",
+    "endDate": "2027-02-13",
+    "city": "Las Vegas",
+    "url": "/events"
+  },
+  {
+    "id": "placeholder-rally",
+    "title": "Placeholder rally trial",
+    "hostClub": "Las Vegas K-9 Foundation",
+    "type": "foundation",
+    "sport": "Rally",
+    "startDate": "2027-03-06",
+    "endDate": "2027-03-07",
+    "city": "Henderson",
+    "url": "/events"
+  },
+  {
+    "id": "placeholder-barn-hunt",
+    "title": "Placeholder Barn Hunt day",
+    "hostClub": "Host club TBD",
+    "type": "local",
+    "sport": "Barn Hunt",
+    "startDate": "2027-04-10",
+    "endDate": "2027-04-10",
+    "city": "Las Vegas",
+    "url": "/events"
+  }
+]
