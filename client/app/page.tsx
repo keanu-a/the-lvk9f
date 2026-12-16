@@ -1,13 +1,28 @@
-import { Container } from "@/components/Container";
-import { OrgName } from "@/components/OrgName";
+import type { Metadata } from "next";
 
-// TODO(content): home page sections (see docs/BRIEF.md › Pages).
+import { site } from "@/lib/site";
+
+import { FacilityGoal } from "./_sections/FacilityGoal";
+import { FeaturedDog } from "./_sections/FeaturedDog";
+import { Hero } from "./_sections/Hero";
+import { Mission } from "./_sections/Mission";
+import { UpcomingEvents } from "./_sections/UpcomingEvents";
+import { WaysToHelp } from "./_sections/WaysToHelp";
+
+// TODO: Open Graph image (app/opengraph-image) — separate task.
+export const metadata: Metadata = {
+  description: site.missionLine ?? undefined,
+};
+
 export default function Home() {
   return (
-    <Container className="py-16 lg:py-24">
-      <h1 className="text-h1">
-        <OrgName />
-      </h1>
-    </Container>
+    <>
+      <Hero />
+      <Mission />
+      <FacilityGoal />
+      <UpcomingEvents />
+      <FeaturedDog />
+      <WaysToHelp />
+    </>
   );
 }

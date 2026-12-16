@@ -16,9 +16,80 @@
   --font-sans: var(--font-public-sans), system-ui, sans-serif;
 
   --radius-card: 12px;
+  /* Signature shaped photo: the one oversized corner (DESIGN.md › Imagery). */
+  --radius-shape: 48px;
 
   /* max-w-site: 1200px page container */
   --container-site: 75rem;
+
+  /* The page's one load moment: highlight bar draws in (DESIGN.md › Motion). */
+  --animate-highlight-draw: highlight-draw 250ms ease-out both;
+
+  @keyframes highlight-draw {
+    from {
+      background-size: 0% 100%;
+    }
+  }
+
+  /* Text-link hover/focus: underline closes to the right, then reopens from
+     the left. 400ms total: an approved exception to the 300ms limit (DESIGN.md › Motion). */
+  --animate-link-sweep: link-sweep 400ms ease-in-out;
+
+  @keyframes link-sweep {
+    0% {
+      /* Pinned right, full width. */
+      background-position: 100% 100%;
+      background-size: 100% 2px;
+    }
+    50% {
+      /* Shrunk to nothing against the right edge. */
+      background-position: 100% 100%;
+      background-size: 0% 2px;
+    }
+    50.1% {
+      /* Invisible at 0 width: re-pin to the left edge. */
+      background-position: 0% 100%;
+      background-size: 0% 2px;
+    }
+    100% {
+      /* Grown back to full width from the left. */
+      background-position: 0% 100%;
+      background-size: 100% 2px;
+    }
+  }
+}
+
+/* Underline for TextLink, drawn as a 2px background line so its width can
+   animate (text-decoration can't). Resting state matches a 2px underline.
+   Under reduced motion the animation finishes instantly, so it just stays. */
+@utility link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0% 100%;
+  background-size: 100% 2px;
+  padding-bottom: 0.05em;
+}
+
+/* Highlight: butter bar behind 1–3 headline words (DESIGN.md › Components).
+   Drawn as a background image so it can animate its width.
+   The bar spans 0.2em → 1em of each line's box: just above cap height to just
+   below the baseline. A full-height bar (Bricolage's box is ~1.19em) overlaps
+   the next line on tight headings and covers descenders like the "g" in Vegas. */
+@utility highlight {
+  background-image: linear-gradient(
+    transparent 0.2em,
+    var(--color-butter) 0.2em,
+    var(--color-butter) 1em,
+    transparent 1em
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.15em;
+  /* Cancel the padding so highlighted words stay aligned with the rest of
+     the headline; the bar extends into the gutter instead. */
+  margin-inline: -0.15em;
 }
 
 /* Type scale (DESIGN.md › Typography). Each utility is mobile-first and

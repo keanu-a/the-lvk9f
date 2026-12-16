@@ -3,14 +3,48 @@ import siteJson from "@/content/site.json";
 export type NavLink = { label: string; href: string };
 export type SocialLink = { label: string; href: string };
 
+/** One impact stat. All three fields null = placeholder until the
+    foundation supplies real numbers. */
+export type Stat = {
+  /** Display string, e.g. "12" or "3,400+". */
+  value: string | null;
+  label: string | null;
+  detail: string | null;
+};
+
 export type Site = {
   name: string;
-  /** TODO(content): one-line mission statement from the foundation. */
   missionLine: string | null;
   /** TODO(content): the foundation's EIN. */
   ein: string | null;
+  punchLine: string;
+  vision: string;
+  about: string;
+  objectiveStatement: string;
+  objectives: string[];
+  facility: {
+    name: string;
+    /** TODO(content): fundraising goal in whole US dollars. */
+    goal: number | null;
+    /** TODO(content): amount raised so far in whole US dollars. */
+    raised: number | null;
+  };
+  /** TODO(content): three impact stats. */
+  stats: Stat[];
+  featuredDog: {
+    name: string;
+    image: string;
+    alt: string;
+    /** TODO(content): "Mango, <event>, 2018". */
+    caption: string | null;
+    /** TODO(content): one or two sentences about the dog. */
+    story: string | null;
+  };
   contact: { phone: string; email: string };
   nav: NavLink[];
+  /** Footer bottom-row "Policies" links. TODO(content): the pages behind them don't exist
+      yet (see docs/CONTENT-TODO.md); until they do, these links 404. */
+  legal: NavLink[];
   /** TODO(content): social profile URLs. */
   social: SocialLink[];
 };
