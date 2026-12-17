@@ -6,7 +6,7 @@ import { ShapedPhoto } from "@/components/ShapedPhoto";
 import { site } from "@/lib/site";
 import kirbyTunnel from "@/public/images/dogs/kirby-tunnel.jpg";
 
-/** Sky field, headline + punch line + actions left, signature photo right that
+/** Sky field, headline + mission + actions left, signature photo right that
     bleeds off the edge on desktop and sits full-width above the text on mobile. */
 export function Hero() {
   return (
@@ -30,7 +30,9 @@ export function Hero() {
           <h1 id="hero-title" className="text-display">
             A home for <Highlight animate>Las Vegas dog sports</Highlight>.
           </h1>
-          <p className="mt-5 max-w-prose text-body-lg">{site.punchLine}</p>
+          {site.missionLine && (
+            <p className="mt-5 max-w-prose text-body-lg">{site.missionLine}</p>
+          )}
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/donate" variant="donate">
               Donate

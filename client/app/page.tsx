@@ -5,7 +5,6 @@ import { site } from "@/lib/site";
 import { FacilityGoal } from "./_sections/FacilityGoal";
 import { FeaturedDog } from "./_sections/FeaturedDog";
 import { Hero } from "./_sections/Hero";
-import { Mission } from "./_sections/Mission";
 import { UpcomingEvents } from "./_sections/UpcomingEvents";
 import { WaysToHelp } from "./_sections/WaysToHelp";
 
@@ -18,7 +17,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Mission />
       <FacilityGoal />
       <UpcomingEvents />
       <FeaturedDog />
