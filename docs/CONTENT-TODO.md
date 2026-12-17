@@ -10,7 +10,11 @@ Content the site needs from the foundation. Each item has a matching
 | Logo: original vector file (optional) | Header, footer (`public/lvk9f-logo.svg`) | Using current file; see note |
 | Three impact stats (number, bold label, one sentence each) | Home stat row, `content/site.json` → `stats` | Needed; placeholders showing. **Raise with the board** |
 | Facility fundraising goal and amount raised (whole dollars) | Home goal section progress bar, Donate page, `content/site.json` → `facility.goal` / `facility.raised` | Needed; placeholder note showing |
-| Real upcoming events (title, host club, sport, dates, city, venue, sign-up link) | Home upcoming events, Events page, `content/events.json` | Needed; **5 placeholder events must be removed before launch** |
+| Real upcoming events (title, host club, sport, dates, start/end times, city, venue, street address; optional: info link (https only), description, poster image + alt text) | Home upcoming events, Events page, `content/events.json` | Needed; **5 placeholder events (with placeholder times and address) must be removed before launch** |
+| Confirm Events page headline and intro ("Local dog sport events, on one calendar." / "Trials, shows and classes from Las Vegas dog clubs and the Las Vegas K-9 Foundation, soonest first.") | Events header (`app/events/_sections/EventsHeader.tsx`) | Drafted 2026-12-16; needs foundation review |
+| Confirm Events donation band copy ("These clubs need a home of their own." + one line drafted from `about` ¶2) | Events page (`app/events/_sections/DonateBand.tsx`) | Drafted 2026-12-16; needs foundation review |
+| Events header photo caption: Stewie, event, year (`stewie-jump.jpg`) | Events header (`app/events/_sections/EventsHeader.tsx`) | Needed |
+| Confirm production domain (`https://lasvegask9foundation.org`) | `client/lib/site-url.ts`: Google event data, calendar files | Confirm before cutover |
 | Featured dog story (1–2 sentences) | Home "Meet Mango", `content/site.json` → `featuredDog.story` | Needed |
 | Featured dog caption: event name and year | Home "Meet Mango", `content/site.json` → `featuredDog.caption` | Needed (photo watermark suggests 2018) |
 | Photo credit + permission: "J Godwin Minto" (watermark on `mango-pole-jump.jpg`) | Home "Meet Mango" | Needed: confirm we may use it and how to credit |

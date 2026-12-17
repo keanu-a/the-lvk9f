@@ -35,12 +35,12 @@ find events. One job per page; Donate reachable in one tap from every page.
 |---|---|---|
 | `/` | Full pitch on one scroll | Hero (one-line mission, one action photo, Donate + "See events"); facility goal + progress; 3 impact stats; next 3 upcoming events; featured dog/story; ways to help; footer |
 | `/about` | Trust | Mission; the problem (scarce venues for local clubs); the events center plan and objectives; team/board; partner clubs; where money goes |
-| `/events` | Find events | Filter: All / Foundation / Local; event cards sorted soonest first; past events hidden automatically (archive at `/events/past`) |
+| `/events` | Find events | Filter: All / Foundation / Club events; month-by-month calendar (12 months back to the last posted event); upcoming event cards grouped by month, soonest first; ended events move automatically to a collapsed "Past events" list (last 12 months) on the same page; donation band. No page per event: each card is linkable as `/events#<id>` |
 | `/get-involved` | Help beyond money | Volunteer roles, sponsorship, club venue inquiry; one form with a "How do you want to help?" select |
 | `/donate` | Convert | Facility goal + progress; presets $10 / $25 / $50 / $100 / $250 / $500 + custom; one-time/monthly toggle; "what your gift does" lines; Stripe Checkout; tax-deductible note with EIN |
 | `/donate/thank-you` | Confirm | Thank-you message, share links, next upcoming event |
 
-The old `/gallery` becomes captioned photos inside event recaps and About — redirect to `/events/past`.
+The old `/gallery` becomes captioned photos inside About and event images — redirect to `/events#past-events`.
 
 ## Global elements
 
@@ -50,7 +50,7 @@ The old `/gallery` becomes captioned photos inside event recaps and About — re
 
 ## Content model
 
-- `content/events.json` — `{ id, title, hostClub, type: "foundation" | "local", sport, startDate, endDate, city, venue?, url, description? }`. Filter past events by `endDate` at build time.
+- `content/events.json` — `{ id, title, hostClub, type: "foundation" | "local", sport, startDate, endDate, startTime?, endTime?, city, venue?, address?, url?, description?, image?, imageAlt? }`. Dates `YYYY-MM-DD`, times 24-hour `HH:MM` Las Vegas time (the same hours on each day of a multi-day event). `url` is optional and must be `https://`. `image` is a poster or photo in `public/images/events/` and needs `imageAlt`. `type: "local"` shows as "Club events". The build validates every field. Filter past events by `endDate` at build time and again in the browser.
 - `content/site.json` — mission line, stats, facility goal and amount raised, contact info, EIN
 - `content/pages/*.mdx` — long-form copy for About and Get involved
 - Images in `public/images/`, named `dog-<name>-<event>.jpg`, every one with alt text describing the action

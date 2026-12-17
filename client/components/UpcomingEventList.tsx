@@ -6,7 +6,6 @@ import { lasVegasToday, upcomingEvents } from "@/lib/event-dates";
 import type { SiteEvent } from "@/lib/events";
 
 import { EventCard } from "./EventCard";
-import { TextLink } from "./TextLink";
 
 type UpcomingEventListProps = {
   /** Events that hadn't ended at build time, soonest first. Pass a few more
@@ -36,8 +35,7 @@ export function UpcomingEventList({ events, limit }: UpcomingEventListProps) {
   if (shown.length === 0) {
     return (
       <p className="rounded-card bg-white p-6">
-        No upcoming events are posted right now.{" "}
-        <TextLink href="/events/past">See past events and recaps</TextLink>
+        No upcoming events are posted right now. Check back soon.
       </p>
     );
   }
