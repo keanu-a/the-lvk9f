@@ -217,6 +217,12 @@
     text-wrap: balance;
   }
 
+  /* Disclosure triangles are drawn per component; hide Safari's built-in one
+     (list-none on the summary hides it elsewhere). */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
