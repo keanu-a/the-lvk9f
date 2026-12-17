@@ -37,7 +37,7 @@ find events. One job per page; Donate reachable in one tap from every page.
 | `/about` | Trust | Mission; the problem (scarce venues for local clubs); the events center plan and objectives; team/board; partner clubs; where money goes |
 | `/events` | Find events | Filter: All / Foundation / Club events; month-by-month calendar (12 months back to the last posted event); upcoming event cards grouped by month, soonest first; ended events move automatically to a collapsed "Past events" list (last 12 months) on the same page; donation band. No page per event: each card is linkable as `/events#<id>` |
 | `/get-involved` | Help beyond money | Volunteer roles, sponsorship, club venue inquiry; one form with a "How do you want to help?" select |
-| `/donate` | Convert | Facility goal + progress; presets $10 / $25 / $50 / $100 / $250 / $500 + custom; one-time/monthly toggle; "what your gift does" lines; Stripe Checkout; tax-deductible note with EIN |
+| `/donate` | Convert | Facility goal + progress; presets $10 / $25 / $50 / $100 / $250 / $500 + custom ($5–$10,000); one-time gifts only (monthly is a board decision, see CONTENT-TODO); "what your gift does" lines; Stripe Checkout; tax-deductible note with EIN |
 | `/donate/thank-you` | Confirm | Thank-you message, share links, next upcoming event |
 
 The old `/gallery` becomes captioned photos inside About and event images — redirect to `/events#past-events`.
@@ -58,7 +58,7 @@ The old `/gallery` becomes captioned photos inside About and event images — re
 ## Technical
 
 - Next.js App Router, TypeScript strict, Tailwind v4; statically generated pages
-- Stripe Checkout created in a server route (`app/api/checkout/route.ts`); secret key server-side only; test mode until launch
+- Stripe Checkout (Stripe's hosted page; card details never touch this site) created in a server action (`app/donate/actions.ts` → `lib/stripe.ts`). `STRIPE_SECRET_KEY` is server-side only: a restricted key that can only write Checkout Sessions; test mode until launch. Without a key, previews show the form and explain on submit; production shows one button to the Stripe Payment Link (`site.json` → `donationHref`)
 - Forms via a server route that emails the foundation (provider TBD: Resend or Formspree)
 - Per-page `metadata` (title, description, OG image), `sitemap.ts`, `robots.ts`, Organization JSON-LD
 - Analytics: Vercel Analytics

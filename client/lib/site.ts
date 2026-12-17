@@ -1,5 +1,7 @@
 import siteJson from "@/content/site.json";
 
+import type { DonationSettings } from "./donation";
+
 export type NavLink = { label: string; href: string };
 export type SocialLink = { label: string; href: string };
 
@@ -65,6 +67,11 @@ export type Site = {
   legal: NavLink[];
   /** TODO(content): social profile URLs. */
   social: SocialLink[];
+  /** The foundation's Stripe Payment Link. The Donate page falls back to it
+      when Stripe Checkout isn't connected or fails. */
+  donationHref: string;
+  /** Donate form presets and limits. */
+  donation: DonationSettings;
 };
 
 export const site: Site = siteJson;

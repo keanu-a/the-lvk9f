@@ -102,5 +102,12 @@
       "href": "/accessibility"
     }
   ],
-  "social": []
+  "social": [],
+  "donationHref": "https://donate.stripe.com/4gw8z26Vhe6s3Hq8ww",
+  "donation": {
+    "presets": [10, 25, 50, 100, 250, 500],
+    "defaultAmount": 50,
+    "min": 5,
+    "max": 10000
+  }
 }

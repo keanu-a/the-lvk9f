@@ -31,8 +31,16 @@ Content the site needs from the foundation. Each item has a matching
 | Get involved photo caption: dog's name, event, year (`dog-poles.jpg`) | Get involved contact band (`app/get-involved/_sections/ContactBand.tsx`) | Needed |
 | Privacy policy text (forms, Stripe donor data, Vercel Analytics) | Footer link → `/privacy` (page not built; link 404s) | Needed before launch: board / legal |
 | Terms of use text | Footer link → `/terms` (page not built) | Needed before launch: board / legal |
-| Donation and refund policy (mistaken gifts, cancelling monthly gifts, tax receipts) | Footer link → `/donation-policy`, Donate page (page not built) | Needed before launch: board / treasurer |
+| Donation and refund policy (mistaken gifts, tax receipts; cancelling monthly gifts if those are added) | Footer link → `/donation-policy`, Donate page (page not built) | Needed before launch: board / treasurer |
 | Accessibility statement (WCAG 2.2 AA commitment + contact for issues) | Footer link → `/accessibility` (page not built) | Needed: foundation to confirm contact person |
+| **Stripe key for the Donate form.** Whoever owns the foundation's Stripe account creates a *restricted* key with only "Checkout Sessions: Write" (test mode for previews, live mode at launch) and sets it as `STRIPE_SECRET_KEY` in Vercel. Until then the live site shows one button to the Payment Link | `lib/stripe.ts` | **Needed before launch:** Stripe account owner |
+| Stripe Dashboard: turn on email receipts and add the EIN and a tax-deductible line to them (the Donate and thank-you pages say "Stripe emails you a receipt") | Stripe Dashboard → receipts | Needed before launch: Stripe account owner |
+| **Monthly giving: add it or not.** Needs Stripe's customer portal turned on so donors can cancel, and a cancellation line in the donation policy. Code change is small (a one-time/monthly choice + subscription checkout) | Donate page (`app/donate/_sections/DonateForm.tsx`) | **Board decision** |
+| Optional: ask Stripe whether the foundation qualifies for its nonprofit discount on card fees | Stripe support | Optional: Stripe account owner |
+| Confirm Donate headline and intro ("Help build the events center." / "Donations support the foundation's work and its plan to open…") | Donate header (`app/donate/_sections/DonateHeader.tsx`) | Drafted 2026-12-16; needs foundation review |
+| Confirm "Where your gift goes" lines (lease a venue, save to buy, buy equipment; drafted from `objectiveStatement`) | Donate page (`app/donate/_sections/GiveSection.tsx`) | Drafted 2026-12-16; needs foundation review |
+| Donate header photo caption: dog's name, titles, year (`dog-awards.jpg`) | Donate header (`app/donate/_sections/DonateHeader.tsx`) | Needed |
+| Thank-you page: confirm share text ("I just gave to help build…") and photo caption: dog, handler, event, year (`pocket-pach.jpg`) | `app/donate/thank-you/page.tsx` | Drafted 2026-12-16; needs foundation review |
 | State charitable-solicitation requirements: Nevada registration and any disclosure wording needed near Donate buttons | Donate page, footer | Ask the foundation's accountant or lawyer |
 
 ## Notes
