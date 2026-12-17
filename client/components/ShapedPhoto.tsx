@@ -11,6 +11,9 @@ type ShapedPhotoProps = {
   preload?: boolean;
   /** Sets the box: aspect ratio, width, or absolute position. */
   className?: string;
+  /** Which part of the photo to keep when the box crops it, e.g.
+      "object-right" when the subject is off-center. Default: centered. */
+  focus?: string;
 };
 
 const shapes = {
@@ -28,6 +31,7 @@ export function ShapedPhoto({
   sizes,
   preload = false,
   className = "",
+  focus = "object-center",
 }: ShapedPhotoProps) {
   return (
     <div className={`relative overflow-hidden ${shapes[shape]} ${className}`}>
@@ -39,7 +43,7 @@ export function ShapedPhoto({
         preload={preload}
         loading={preload ? "eager" : "lazy"}
         fetchPriority={preload ? "high" : undefined}
-        className="object-cover"
+        className={`object-cover ${focus}`}
       />
     </div>
   );

@@ -12,6 +12,13 @@
   --color-cream: #fbf7ef;
   --color-white: #ffffff;
 
+  /* Sport-tag pastels: tag backgrounds only, never sections or text.
+     Picked next to the logo's hues so every sport gets its own color. */
+  --color-iris: #b7c8f6;
+  --color-rose: #f2b8cb;
+  --color-mint: #9fdfc9;
+  --color-sage: #c8dfa2;
+
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-public-sans), system-ui, sans-serif;
 
