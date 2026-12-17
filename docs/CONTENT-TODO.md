@@ -15,6 +15,10 @@ Content the site needs from the foundation. Each item has a matching
 | Featured dog caption: event name and year | Home "Meet Mango", `content/site.json` → `featuredDog.caption` | Needed (photo watermark suggests 2018) |
 | Photo credit + permission: "J Godwin Minto" (watermark on `mango-pole-jump.jpg`) | Home "Meet Mango" | Needed: confirm we may use it and how to credit |
 | Hero photo caption: Kirby, event, year (`kirby-tunnel.jpg`) | Home hero (`app/_sections/Hero.tsx`) | Needed |
+| About photo caption: Terry, event, year (`terry-vvodc.jpg`) | About intro (`app/about/_sections/AboutIntro.tsx`) | Needed |
+| Team / board members (names, roles, optional photos) | About page (section not built yet; BRIEF › Pages) | Needed |
+| Where the money goes (breakdown or plain-language uses of donations) | About page (section not built yet; BRIEF › Pages) | Needed: board / treasurer |
+| Confirm About "Lease first, then buy" step labels (drafted from `objectiveStatement` ¶2) | About plan (`app/about/_sections/EventsCenterPlan.tsx`) | Needs foundation review |
 | Confirm "Ways to help" lines (drafted from BRIEF and `objectiveStatement`) | Home ways to help (`app/_sections/WaysToHelp.tsx`) | Needs foundation review |
 | Privacy policy text (forms, Stripe donor data, Vercel Analytics) | Footer link → `/privacy` (page not built; link 404s) | Needed before launch: board / legal |
 | Terms of use text | Footer link → `/terms` (page not built) | Needed before launch: board / legal |

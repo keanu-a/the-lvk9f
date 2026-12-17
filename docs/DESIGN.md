@@ -29,12 +29,17 @@ Sampled from the logo, plus two deep shades added so text and buttons pass WCAG 
 | `salmon` | `#F4B5A3` | salmon dog | Section backgrounds, "Conformation" tag |
 | `cream` | `#FBF7EF` | added | Page background (warmer than white) |
 | `white` | `#FFFFFF` | — | Cards on cream |
+| `iris` | `#B7C8F6` | added 2026-12-16, beside logo ring | **Sport tags only:** Rally |
+| `rose` | `#F2B8CB` | added 2026-12-16, beside salmon | **Sport tags only:** Meet the Breeds |
+| `mint` | `#9FDFC9` | added 2026-12-16, beside sky | **Sport tags only:** Canine Good Citizen |
+| `sage` | `#C8DFA2` | added 2026-12-16, between butter and mint | **Sport tags only:** Barn Hunt |
 
 **Contrast rules (checked):**
 - `ink` on `cream`: 13.4:1 ✓ — default text
 - `brand` on `cream`: 5.5:1 ✓ — links and small text OK
 - `ink` on `butter`: 9.8:1 ✓ — the Donate button
 - `ink` on `sky` / `salmon`: 8.6:1 / 8.2:1 ✓
+- `ink` on `iris` / `rose` / `mint` / `sage`: 8.6:1 / 8.5:1 / 9.5:1 / 9.9:1 ✓ (tag pastels; never section backgrounds)
 - `white` on `brand`: 5.9:1 ✓ — secondary buttons
 - ✗ `periwinkle` on white is 2.9:1 — **never** use it for text (the current site's blue
   is this color, which is part of why it fails contrast)
@@ -91,7 +96,7 @@ Line length: 60–75 characters for body copy (`max-w-prose`).
 - **Button / primary (Donate):** `butter` bg, `ink` text, 600 weight, pill, 48px tall, subtle darken on hover.
 - **Button / secondary:** `brand` bg, `white` text. **Outline:** 2px `ink` border, transparent.
 - **Event card:** date block on the left (big day number in display font, month above), then event name (h3), host club, city, sport tag, "Details" link. Past events hidden automatically.
-- **Sport tag:** pill, pastel background, `ink` text, `small` size. Agility = `sky`, Conformation = `salmon`, Obedience/Rally = `butter`, Other = `white` with border.
+- **Sport tag:** pill, pastel background, `ink` text, `small` size. One color per sport, never shared (changed 2026-12-16): Agility = `sky`, Conformation = `salmon`, Obedience = `butter`, Rally = `iris`, Meet the Breeds = `rose`, Canine Good Citizen = `mint`, Barn Hunt = `sage`. Any other sport = `white` with border.
 - **Highlight:** `butter` bar behind 1–3 key words of a headline (`box-decoration-break: clone`, padding 0 0.15em, text stays `ink`). Max one highlighted phrase per page; never on body text. Example: "A home for **Las Vegas dog sports**."
 - **Stat row (impact strip):** 3 stats side by side (stacked on mobile). Big number in display 800 at `h1` size, a one-line bold label, then one short sentence in `small`. No icons. Numbers come from `content/site.json`.
 - **Goal CTA:** where the facility campaign is mentioned, the Donate button text names the goal ("Help build the events center"), not just "Donate". The nav button stays "Donate".
@@ -130,6 +135,12 @@ Line length: 60–75 characters for body copy (`max-w-prose`).
   --color-butter: #F2D18F;
   --color-salmon: #F4B5A3;
   --color-cream: #FBF7EF;
+
+  /* Sport tags only */
+  --color-iris: #B7C8F6;
+  --color-rose: #F2B8CB;
+  --color-mint: #9FDFC9;
+  --color-sage: #C8DFA2;
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-public-sans), system-ui, sans-serif;
