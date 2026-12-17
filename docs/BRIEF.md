@@ -40,7 +40,6 @@ find events. One job per page; Donate reachable in one tap from every page.
 | `/donate` | Convert | Facility goal + progress; presets $10 / $25 / $50 / $100 / $250 / $500 + custom; one-time/monthly toggle; "what your gift does" lines; Stripe Checkout; tax-deductible note with EIN |
 | `/donate/thank-you` | Confirm | Thank-you message, share links, next upcoming event |
 
-Redirect old routes: `/about-us` → `/about`, `/become-a-supporter` → `/get-involved`.
 The old `/gallery` becomes captioned photos inside event recaps and About — redirect to `/events/past`.
 
 ## Global elements
