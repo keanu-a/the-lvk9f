@@ -21,8 +21,8 @@ type EventCardProps = {
    * - `summary` (home page): the essentials and a link to the event on /events.
    * - `full` (events page): everything, with Directions, More info and Add to
    *   calendar. The card is a link target (`#<id>`) for the calendar.
-   * - `past` (events page archive): `full` without Add to calendar, on an
-   *   outlined surface so it reads as history.
+   * - `past` (events page archive): `full` without Directions and Add to
+   *   calendar, which are no use once an event is over.
    */
   variant?: "summary" | "full" | "past";
 };
@@ -47,16 +47,12 @@ export function EventCard({
   return (
     <article
       id={isFull ? event.id : undefined}
-      className={`flex h-full scroll-mt-32 gap-5 rounded-card p-5 target:outline-2 target:outline-offset-4 target:outline-brand lg:p-6 ${
-        isPast ? "border-2 border-ink/10" : "bg-white"
-      }`}
+      className="flex h-full scroll-mt-32 gap-5 rounded-card bg-white p-5 target:outline-2 target:outline-offset-4 target:outline-brand lg:p-6"
     >
       {/* Visual date; the full date is in the <time> below for screen readers. */}
       <div
         aria-hidden="true"
-        className={`flex w-14 shrink-0 flex-col items-center self-start rounded-card py-2 ${
-          isPast ? "border-2 border-ink/10" : "bg-cream"
-        }`}
+        className="flex w-14 shrink-0 flex-col items-center self-start rounded-card bg-cream py-2"
       >
         <span className="text-small font-semibold">{start.month}</span>
         <span className="text-h2 font-display font-extrabold tabular-nums">
@@ -123,6 +119,9 @@ function EventActions({
   event: SiteEvent;
   isPast: boolean;
 }) {
+  // A past event's only action is the host's page, when there is one.
+  if (isPast && !event.url) return null;
+
   return (
     <div className="mt-auto flex flex-wrap items-start gap-x-6">
       {event.url && (
@@ -136,7 +135,7 @@ function EventActions({
         </TextLink>
       )}
 
-      {event.address && (
+      {!isPast && event.address && (
         <TextLink href={mapsUrl(event.address)}>
           Directions
           <span className="sr-only"> to {event.title}, in Google Maps</span>

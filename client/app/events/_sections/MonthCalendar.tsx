@@ -19,8 +19,8 @@ type MonthCalendarProps = {
   events: SiteEvent[];
   /** Las Vegas date, "YYYY-MM-DD". */
   today: string;
-  /** Called before the browser follows a day link, so a target inside a
-      closed section (past events) can be opened first. */
+  /** Called before the browser follows a day link, so the tab holding the
+      event (upcoming or past) can be opened first. */
   onPickEvent: (id: string) => void;
 };
 
