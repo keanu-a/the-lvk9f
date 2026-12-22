@@ -1,5 +1,7 @@
 "use client";
 
+import type { EventView } from "./EventTabs";
+
 export type HostFilter = "all" | "foundation" | "club";
 
 const OPTIONS: { value: HostFilter; label: string }[] = [
@@ -10,14 +12,21 @@ const OPTIONS: { value: HostFilter; label: string }[] = [
 
 type EventFilterProps = {
   value: HostFilter;
-  /** Upcoming events per option. */
+  /** The open tab, which the counts describe. */
+  view: EventView;
+  /** Events per option in the open tab. */
   counts: Record<HostFilter, number>;
   onChange: (value: HostFilter) => void;
 };
 
 /** Who's hosting: a radio group drawn as pills. Native radios keep arrow-key
     movement and screen-reader announcements for free. */
-export function EventFilter({ value, counts, onChange }: EventFilterProps) {
+export function EventFilter({
+  value,
+  view,
+  counts,
+  onChange,
+}: EventFilterProps) {
   return (
     <fieldset>
       <legend className="text-small font-semibold">Show events from</legend>
@@ -41,7 +50,7 @@ export function EventFilter({ value, counts, onChange }: EventFilterProps) {
               {counts[option.value]}
               <span className="sr-only">
                 {" "}
-                upcoming {counts[option.value] === 1 ? "event" : "events"}
+                {view} {counts[option.value] === 1 ? "event" : "events"}
               </span>
             </span>
           </label>

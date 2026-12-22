@@ -17,24 +17,40 @@ const EMPTY: Record<HostFilter, string> = {
   club: "No club events are posted right now.",
 };
 
+/** Empty list message. Pass `onShowAll` when a filter may be hiding events. */
+export function NoEvents({
+  message,
+  onShowAll,
+}: {
+  message: string;
+  onShowAll?: () => void;
+}) {
+  return (
+    <div className="flex flex-col items-start gap-1 rounded-card bg-white p-6">
+      <p>{message}</p>
+      {onShowAll && (
+        <button
+          type="button"
+          onClick={onShowAll}
+          className="group inline-flex min-h-11 items-center font-semibold text-brand"
+        >
+          <span className="link-sweep group-hover:animate-link-sweep group-focus-visible:animate-link-sweep">
+            See all events
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** Upcoming events grouped under month headings, soonest first. */
 export function EventAgenda({ events, filter, onShowAll }: EventAgendaProps) {
   if (events.length === 0) {
     return (
-      <div className="flex flex-col items-start gap-1 rounded-card bg-white p-6">
-        <p>{EMPTY[filter]}</p>
-        {filter !== "all" && (
-          <button
-            type="button"
-            onClick={onShowAll}
-            className="group inline-flex min-h-11 items-center font-semibold text-brand"
-          >
-            <span className="link-sweep group-hover:animate-link-sweep group-focus-visible:animate-link-sweep">
-              See all events
-            </span>
-          </button>
-        )}
-      </div>
+      <NoEvents
+        message={EMPTY[filter]}
+        onShowAll={filter === "all" ? undefined : onShowAll}
+      />
     );
   }
 
