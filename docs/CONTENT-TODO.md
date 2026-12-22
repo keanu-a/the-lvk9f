@@ -24,6 +24,7 @@ Content the site needs from the foundation. Each item has a matching
 | Where the money goes (breakdown or plain-language uses of donations) | About page (section not built yet; BRIEF › Pages) | Needed: board / treasurer |
 | Confirm About "Lease first, then buy" step labels (drafted from `objectiveStatement` ¶2) | About plan (`app/about/_sections/EventsCenterPlan.tsx`) | Needs foundation review |
 | Confirm "Ways to help" lines (drafted from BRIEF and `objectiveStatement`) | Home ways to help (`app/_sections/WaysToHelp.tsx`) | Needs foundation review |
+| Confirm home "Shop the store" row ("Order Las Vegas K-9 Foundation gear from our online store."): is "gear" right, and do sales raise money for the foundation? If so, say so in the row | Home ways to help (`app/_sections/WaysToHelp.tsx`) | Drafted 2026-12-21; needs foundation review |
 | Confirm Get involved headline and intro ("Volunteer, sponsor, or bring your club." / "…is building a venue for local dog clubs. Here's how to help beyond a donation.") | Get involved header (`app/get-involved/_sections/GetInvolvedHeader.tsx`) | Drafted 2026-12-16; needs foundation review |
 | Confirm Get involved rows (Volunteer / Sponsor / Bring your club lines, drafted from home "Ways to help" and `objectiveStatement` ¶3) | Get involved (`app/get-involved/_sections/WaysToHelp.tsx`) | Drafted 2026-12-16; needs foundation review |
 | Volunteer roles and sponsorship options (replace the "We're putting together…" line) | Get involved (`app/get-involved/_sections/WaysToHelp.tsx`) | Needed |

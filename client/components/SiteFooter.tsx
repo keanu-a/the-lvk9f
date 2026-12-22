@@ -4,6 +4,8 @@ import { site, telHref } from "@/lib/site";
 
 import { ButtonLink } from "./Button";
 import { Container } from "./Container";
+import { ExternalIcon } from "./ExternalIcon";
+import { ExternalLink } from "./ExternalLink";
 import { Logo } from "./Logo";
 import { OrgName } from "./OrgName";
 
@@ -39,6 +41,13 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {/* Footer only: it leaves the site, so it stays out of site.nav. */}
+            <li>
+              <ExternalLink href={site.storeHref} className={linkClass}>
+                Store
+                <ExternalIcon />
+              </ExternalLink>
+            </li>
           </ul>
         </nav>
 
@@ -70,9 +79,9 @@ export function SiteFooter() {
             <ul className="mt-4 flex flex-wrap gap-x-5">
               {site.social.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={linkClass}>
+                  <ExternalLink href={link.href} className={linkClass}>
                     {link.label}
-                  </a>
+                  </ExternalLink>
                 </li>
               ))}
             </ul>

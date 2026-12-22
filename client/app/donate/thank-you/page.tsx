@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 import { Container } from "@/components/Container";
+import { ExternalIcon } from "@/components/ExternalIcon";
 import { Highlight } from "@/components/Highlight";
 import { OrgName } from "@/components/OrgName";
 import { Section } from "@/components/Section";
@@ -70,6 +71,12 @@ export default function ThankYouPage() {
                 </li>
               ))}
             </ul>
+
+            <h2 className="mt-6 text-h3">Shop the store</h2>
+            <TextLink href={site.storeHref} className="mt-2">
+              Visit the store
+              <ExternalIcon />
+            </TextLink>
           </div>
 
           {/* TODO(content): caption for this photo (dog, handler, event, year). */}

@@ -109,5 +109,6 @@
     "defaultAmount": 50,
     "min": 5,
     "max": 10000
-  }
+  },
+  "storeHref": "https://lvk9f.logosoftwear.com"
 }
