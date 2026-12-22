@@ -105,6 +105,7 @@ Line length: 60–75 characters for body copy (`max-w-prose`).
 - **Goal CTA:** where the facility campaign is mentioned, the Donate button text names the goal ("Help build the events center"), not just "Donate". The nav button stays "Donate".
 - **Facility progress bar:** `cream` track, `butter` fill, amount raised and goal in tabular numbers above it.
 - **Nav:** logo left, links right, Donate button always visible (also on mobile, next to the menu button).
+- **External links** (added 2026-12-21): every link to another website opens in a new tab and says so to screen readers. Use `TextLink` or `ExternalLink`, never a plain `<a>`. Email, phone and file links stay in the same tab, as does the redirect to Stripe Checkout.
 - **Footer:** `ink` background, `cream` text. 3 columns: mission line + 501(c)(3)/EIN; Explore (page links); Contact (phone and email with text labels). No newsletter. Donate button repeated. Small copyright row below.
 
 ## Motion

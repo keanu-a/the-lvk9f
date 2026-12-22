@@ -70,6 +70,8 @@ export type Site = {
   /** The foundation's Stripe Payment Link. The Donate page falls back to it
       when Stripe Checkout isn't connected or fails. */
   donationHref: string;
+  /** The foundation's online store, on another site. Must be https. */
+  storeHref: string;
   /** Donate form presets and limits. */
   donation: DonationSettings;
 };

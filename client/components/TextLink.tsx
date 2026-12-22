@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
+import { ExternalLink } from "./ExternalLink";
+
 type TextLinkProps = {
-  /** Internal path ("/events") or full external URL ("https://…"). */
+  /** Internal path ("/events") or full external URL ("https://…"),
+      which opens in a new tab. */
   href: string;
   className?: string;
   /** A file to download (e.g. an .ics), served as a plain <a download>
@@ -36,11 +39,21 @@ export function TextLink({
     </>
   );
 
-  return isExternal(href) || download ? (
-    <a href={href} className={classes} download={download || undefined}>
-      {label}
-    </a>
-  ) : (
+  if (download) {
+    return (
+      <a href={href} className={classes} download>
+        {label}
+      </a>
+    );
+  }
+  if (isExternal(href)) {
+    return (
+      <ExternalLink href={href} className={classes}>
+        {label}
+      </ExternalLink>
+    );
+  }
+  return (
     <Link href={href} className={classes}>
       {label}
     </Link>

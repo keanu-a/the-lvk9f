@@ -1,5 +1,6 @@
 import { buttonClasses } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { ExternalLink } from "@/components/ExternalLink";
 import { OrgName } from "@/components/OrgName";
 import { ProgressBar } from "@/components/ProgressBar";
 import { Section } from "@/components/Section";
@@ -52,12 +53,12 @@ export function GiveSection({ showForm }: GiveSectionProps) {
                 donation page. Your card details go to Stripe, not to this
                 website.
               </p>
-              <a
+              <ExternalLink
                 href={site.donationHref}
                 className={buttonClasses("donate", "px-10 text-body-lg")}
               >
                 Donate
-              </a>
+              </ExternalLink>
             </div>
           )}
         </div>

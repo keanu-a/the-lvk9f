@@ -10,6 +10,7 @@ import type { SiteEvent } from "@/lib/events";
 import { siteUrl } from "@/lib/site-url";
 import googleCalendarIcon from "@/public/images/brand/google-calendar.svg";
 
+import { ExternalIcon } from "./ExternalIcon";
 import { SportTag } from "./SportTag";
 import { TextLink } from "./TextLink";
 
@@ -201,23 +202,5 @@ function EventImage({ src, alt }: { src: string; alt: string }) {
       <Image src={src} alt={alt} fill sizes="112px" className="object-cover" />
       <span className="sr-only"> (opens full size)</span>
     </a>
-  );
-}
-
-/** "Leaves this site" marker for outbound links. */
-function ExternalIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 12 12"
-      className="ml-1 inline size-3 align-baseline"
-    >
-      <path
-        d="M4 2h6v6M10 2L3 9"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      />
-    </svg>
   );
 }

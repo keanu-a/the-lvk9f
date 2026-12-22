@@ -10,6 +10,7 @@ import {
 
 import { buttonClasses } from "@/components/Button";
 import { ErrorIcon } from "@/components/ErrorIcon";
+import { ExternalLink } from "@/components/ExternalLink";
 import {
   formatCents,
   parseAmount,
@@ -101,12 +102,12 @@ export function DonateForm({ settings, fallbackHref, email }: DonateFormProps) {
           </p>
           <p className="mt-2">
             You can also give on{" "}
-            <a
+            <ExternalLink
               href={fallbackHref}
               className="font-semibold text-brand underline underline-offset-4"
             >
               Stripe&rsquo;s donation page
-            </a>
+            </ExternalLink>
             , where you enter the amount yourself.
           </p>
         </div>

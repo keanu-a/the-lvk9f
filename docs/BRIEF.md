@@ -33,19 +33,20 @@ find events. One job per page; Donate reachable in one tap from every page.
 
 | Route | Purpose | Sections |
 |---|---|---|
-| `/` | Full pitch on one scroll | Hero (one-line mission, one action photo, Donate + "See events"); facility goal + progress; 3 impact stats; next 3 upcoming events; featured dog/story; ways to help; footer |
+| `/` | Full pitch on one scroll | Hero (one-line mission, one action photo, Donate + "See events"); facility goal + progress; 3 impact stats; next 3 upcoming events; featured dog/story; ways to help (includes the online store); footer |
 | `/about` | Trust | Mission; the problem (scarce venues for local clubs); the events center plan and objectives; team/board; partner clubs; where money goes |
 | `/events` | Find events | Filter: All / Foundation / Club events; month-by-month calendar (12 months back to the last posted event); Upcoming / Past events tabs above the list: upcoming cards grouped by month, soonest first; ended events move automatically to the Past events tab (last 12 months, newest first; shareable as `/events?view=past`); picking a calendar day opens the tab that holds its event; donation band. No page per event: each card is linkable as `/events#<id>` |
 | `/get-involved` | Help beyond money | Volunteer roles, sponsorship, club venue inquiry; one form with a "How do you want to help?" select |
 | `/donate` | Convert | Facility goal + progress; presets $10 / $25 / $50 / $100 / $250 / $500 + custom ($5–$10,000); one-time gifts only (monthly is a board decision, see CONTENT-TODO); "what your gift does" lines; Stripe Checkout; tax-deductible note with EIN |
-| `/donate/thank-you` | Confirm | Thank-you message, share links, next upcoming event |
+| `/donate/thank-you` | Confirm | Thank-you message, share links, online store link, next upcoming event |
 
 The old `/gallery` becomes captioned photos inside About and event images — redirect to `/events#past-events`.
 
 ## Global elements
 
 - **Header:** SVG logo left; About, Events, Get involved; Donate button always visible (mobile too)
-- **Footer:** short mission line, 501(c)(3) + EIN, phone and email (with text labels, not icon-only), nav links, social links, copyright.
+- **Footer:** short mission line, 501(c)(3) + EIN, phone and email (with text labels, not icon-only), nav links, online store link, social links, copyright.
+  The store is an external site (`site.json` → `storeHref`), so it stays out of the header nav, and off the Donate page so it never competes with a gift.
   There is no Contact page: the footer is where people find contact details. No newsletter.
 
 ## Content model

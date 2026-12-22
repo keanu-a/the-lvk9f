@@ -1,13 +1,22 @@
 import { Container } from "@/components/Container";
+import { ExternalIcon } from "@/components/ExternalIcon";
 import { Section } from "@/components/Section";
 import { TextLink } from "@/components/TextLink";
+import { site } from "@/lib/site";
 
-// TODO(content): foundation to confirm these three lines (drafted from
+// TODO(content): foundation to confirm these four lines (drafted from
 // docs/BRIEF.md and content/site.json "objectiveStatement").
-const ways = [
+const ways: {
+  title: string;
+  text: string;
+  href: string;
+  action: string;
+  /** Leaves this site: adds the ↗ icon. */
+  external?: boolean;
+}[] = [
   {
     title: "Give",
-    text: "Gifts fund the lease, and later the purchase, of the events center. Give once or monthly.",
+    text: "Gifts fund the lease, and later the purchase, of the events center.",
     href: "/donate",
     action: "Give to the events center",
   },
@@ -18,12 +27,19 @@ const ways = [
     action: "Find an event",
   },
   {
+    title: "Shop the store",
+    text: "Order Las Vegas K-9 Foundation gear from our online store.",
+    href: site.storeHref,
+    action: "Visit the store",
+    external: true,
+  },
+  {
     title: "Volunteer, sponsor or bring your club",
     text: "Help out at events, sponsor the center, or ask about holding your club's next event at the venue.",
     href: "/get-involved",
     action: "Get involved",
   },
-] as const;
+];
 
 /** A ruled list of rows, not a row of icon cards. */
 export function WaysToHelp() {
@@ -46,6 +62,7 @@ export function WaysToHelp() {
                 className="lg:col-span-3 lg:justify-self-end"
               >
                 {way.action}
+                {way.external && <ExternalIcon />}
               </TextLink>
             </li>
           ))}
